@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(desafio2-angel main.cpp
-    huesped.h huesped.cpp
+    Huesped.h Huesped.cpp
     Anfitrion.h
     Alojamiento.h
     Reservacion.h
