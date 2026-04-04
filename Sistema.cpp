@@ -3,53 +3,65 @@
 
 using namespace std;
 
-Sistema::Sistema() {
+Sistema::Sistema(){
 
-    anfitriones = new Anfitrion*[100];
-    huespedes = new Huesped*[100];
-    alojamientos = new Alojamiento*[100];
-    reservaciones = new Reservacion*[100];
+    huespedes = new Huesped[100];
+    anfitriones = new Anfitrion[100];
+    alojamientos = new Alojamiento[100];
+    reservas = new Reservacion[200];
 
-    totalAnfitriones = 0;
-    totalHuespedes = 0;
-    totalAlojamientos = 0;
-    totalReservaciones = 0;
-
+    totalHuespedes=0;
+    totalAnfitriones=0;
+    totalAlojamientos=0;
+    totalReservas=0;
 }
 
-void Sistema::agregarAnfitrion(Anfitrion* a) {
+Sistema::~Sistema(){
 
-    anfitriones[totalAnfitriones] = a;
-    totalAnfitriones++;
-
+    delete[] huespedes;
+    delete[] anfitriones;
+    delete[] alojamientos;
+    delete[] reservas;
 }
 
-void Sistema::agregarHuesped(Huesped* h) {
+void Sistema::registrarHuesped(){
 
-    huespedes[totalHuespedes] = h;
+    huespedes[totalHuespedes].crear();
     totalHuespedes++;
-
 }
 
-void Sistema::agregarAlojamiento(Alojamiento* a) {
+void Sistema::registrarAlojamiento(){
 
-    alojamientos[totalAlojamientos] = a;
+    alojamientos[totalAlojamientos].crear();
     totalAlojamientos++;
-
 }
 
-void Sistema::agregarReservacion(Reservacion* r) {
+void Sistema::crearReserva(){
 
-    reservaciones[totalReservaciones] = r;
-    totalReservaciones++;
+    reservas[totalReservas].crear();
+    totalReservas++;
 
+    cout<<"Reserva creada\n";
 }
 
-void Sistema::mostrarDatos() {
+void Sistema::cancelarReserva(){
 
-    cout << "Anfitriones registrados: " << totalAnfitriones << endl;
-    cout << "Huespedes registrados: " << totalHuespedes << endl;
-    cout << "Alojamientos registrados: " << totalAlojamientos << endl;
-    cout << "Reservaciones registradas: " << totalReservaciones << endl;
+    int codigo;
 
+    cout<<"Codigo reserva: ";
+    cin>>codigo;
+
+    for(int i=0;i<totalReservas;i++){
+
+        if(reservas[i].getCodigo()==codigo){
+
+            reservas[i] = reservas[totalReservas-1];
+            totalReservas--;
+
+            cout<<"Reserva cancelada\n";
+            return;
+        }
+    }
+
+    cout<<"Reserva no encontrada\n";
 }

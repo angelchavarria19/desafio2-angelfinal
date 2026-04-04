@@ -1,32 +1,25 @@
-#include <iostream>
 #include "Fecha.h"
 
-using namespace std;
+Fecha::Fecha(){
 
-Fecha::Fecha() {
     dia = 1;
     mes = 1;
-    anio = 2000;
+    anio = 2025;
 }
 
-Fecha::Fecha(int d, int m, int a) {
-    dia = d;
-    mes = m;
-    anio = a;
+void Fecha::ingresar(){
+
+    cout<<"Dia: ";
+    cin>>dia;
+
+    cout<<"Mes: ";
+    cin>>mes;
+
+    cout<<"Anio: ";
+    cin>>anio;
 }
 
-int Fecha::getDia() {
-    return dia;
-}
+void Fecha::mostrar(){
 
-int Fecha::getMes() {
-    return mes;
-}
-
-int Fecha::getAnio() {
-    return anio;
-}
-
-void Fecha::mostrarFecha() {
-    cout << dia << "/" << mes << "/" << anio << endl;
+    cout<<dia<<"/"<<mes<<"/"<<anio;
 }

@@ -1,41 +1,25 @@
-#include <iostream>
 #include "Anfitrion.h"
 
-using namespace std;
+Anfitrion::Anfitrion(){
 
-Anfitrion::Anfitrion() {
-
-    documento = "";
-    antiguedadMeses = 0;
-    puntuacion = 0;
-
-    alojamientos = new Alojamiento*[100];
-    totalAlojamientos = 0;
-
+    documento="";
+    antiguedad=0;
+    puntuacion=0;
 }
 
-Anfitrion::Anfitrion(string d, int a, float p) {
+void Anfitrion::crear(){
 
-    documento = d;
-    antiguedadMeses = a;
-    puntuacion = p;
+    cout<<"Documento anfitrion: ";
+    cin>>documento;
 
-    alojamientos = new Alojamiento*[100];
-    totalAlojamientos = 0;
+    cout<<"Antiguedad: ";
+    cin>>antiguedad;
 
+    cout<<"Puntuacion: ";
+    cin>>puntuacion;
 }
 
-void Anfitrion::agregarAlojamiento(Alojamiento* a) {
+string Anfitrion::getDocumento(){
 
-    alojamientos[totalAlojamientos] = a;
-    totalAlojamientos++;
-
-}
-
-void Anfitrion::mostrarDatos() {
-
-    cout << "Documento: " << documento << endl;
-    cout << "Antiguedad: " << antiguedadMeses << " meses" << endl;
-    cout << "Puntuacion: " << puntuacion << endl;
-
+    return documento;
 }

@@ -1,41 +1,25 @@
-#include <iostream>
 #include "Huesped.h"
-#include "Reservacion.h"
-using namespace std;
 
-Huesped::Huesped() {
+Huesped::Huesped(){
 
-    documento = "";
-    antiguedadMeses = 0;
-    puntuacion = 0;
-
-    reservaciones = new Reservacion*[100];
-    totalReservaciones = 0;
-
+    documento="";
+    antiguedad=0;
+    puntuacion=0;
 }
 
-Huesped::Huesped(string d, int a, float p) {
+void Huesped::crear(){
 
-    documento = d;
-    antiguedadMeses = a;
-    puntuacion = p;
+    cout<<"Documento: ";
+    cin>>documento;
 
-    reservaciones = new Reservacion*[100];
-    totalReservaciones = 0;
+    cout<<"Antiguedad (meses): ";
+    cin>>antiguedad;
 
+    cout<<"Puntuacion: ";
+    cin>>puntuacion;
 }
 
-void Huesped::agregarReservacion(Reservacion* r) {
+string Huesped::getDocumento(){
 
-    reservaciones[totalReservaciones] = r;
-    totalReservaciones++;
-
-}
-
-void Huesped::mostrarDatos() {
-
-    cout << "Documento: " << documento << endl;
-    cout << "Antiguedad: " << antiguedadMeses << endl;
-    cout << "Puntuacion: " << puntuacion << endl;
-
+    return documento;
 }

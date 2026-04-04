@@ -1,30 +1,26 @@
 #ifndef ANFITRION_H
 #define ANFITRION_H
 
+#include <iostream>
 #include <string>
-#include "Alojamiento.h"
 
 using namespace std;
 
-class Anfitrion {
+class Anfitrion{
 
 private:
 
     string documento;
-    int antiguedadMeses;
+    int antiguedad;
     float puntuacion;
-
-    Alojamiento** alojamientos;
-    int totalAlojamientos;
 
 public:
 
     Anfitrion();
-    Anfitrion(string d, int a, float p);
 
-    void agregarAlojamiento(Alojamiento* a);
+    void crear();
 
-    void mostrarDatos();
+    string getDocumento();
 
 };
 

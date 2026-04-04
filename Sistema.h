@@ -1,35 +1,38 @@
 #ifndef SISTEMA_H
 #define SISTEMA_H
 
-#include "Anfitrion.h"
 #include "Huesped.h"
+#include "Anfitrion.h"
 #include "Alojamiento.h"
 #include "Reservacion.h"
 
-class Sistema {
+class Sistema{
 
 private:
 
-    Anfitrion** anfitriones;
-    Huesped** huespedes;
-    Alojamiento** alojamientos;
-    Reservacion** reservaciones;
+    Huesped *huespedes;
+    Anfitrion *anfitriones;
+    Alojamiento *alojamientos;
+    Reservacion *reservas;
 
-    int totalAnfitriones;
     int totalHuespedes;
+    int totalAnfitriones;
     int totalAlojamientos;
-    int totalReservaciones;
+    int totalReservas;
 
 public:
 
     Sistema();
 
-    void agregarAnfitrion(Anfitrion* a);
-    void agregarHuesped(Huesped* h);
-    void agregarAlojamiento(Alojamiento* a);
-    void agregarReservacion(Reservacion* r);
+    ~Sistema();
 
-    void mostrarDatos();
+    void registrarHuesped();
+
+    void registrarAlojamiento();
+
+    void crearReserva();
+
+    void cancelarReserva();
 
 };
 

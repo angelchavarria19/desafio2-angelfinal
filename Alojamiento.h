@@ -1,34 +1,29 @@
 #ifndef ALOJAMIENTO_H
 #define ALOJAMIENTO_H
 
+#include <iostream>
 #include <string>
-#include "Reservacion.h"
 
 using namespace std;
 
-class Alojamiento {
+class Alojamiento{
 
 private:
 
+    int codigo;
     string nombre;
-    string codigo;
-    string departamento;
     string municipio;
-    string tipo;
     string direccion;
-    float precioNoche;
-
-    Reservacion** reservaciones;
-    int totalReservaciones;
+    string tipo;
+    float precio;
 
 public:
 
     Alojamiento();
-    Alojamiento(string n, string c, string dep, string mun, string t, string dir, float p);
 
-    void agregarReservacion(Reservacion* r);
+    void crear();
 
-    void mostrarInfo();
+    int getCodigo();
 
 };
 

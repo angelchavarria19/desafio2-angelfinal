@@ -1,52 +1,33 @@
-#include <iostream>
 #include "Alojamiento.h"
 
-using namespace std;
+Alojamiento::Alojamiento(){
 
-Alojamiento::Alojamiento() {
-
-    nombre = "";
-    codigo = "";
-    departamento = "";
-    municipio = "";
-    tipo = "";
-    direccion = "";
-    precioNoche = 0;
-
-    reservaciones = new Reservacion*[100];
-    totalReservaciones = 0;
-
+    codigo = 0;
+    precio = 0;
 }
 
-Alojamiento::Alojamiento(string n, string c, string dep, string mun, string t, string dir, float p) {
+void Alojamiento::crear(){
 
-    nombre = n;
-    codigo = c;
-    departamento = dep;
-    municipio = mun;
-    tipo = t;
-    direccion = dir;
-    precioNoche = p;
+    cout<<"Codigo: ";
+    cin>>codigo;
 
-    reservaciones = new Reservacion*[100];
-    totalReservaciones = 0;
+    cout<<"Nombre: ";
+    cin>>nombre;
 
+    cout<<"Municipio: ";
+    cin>>municipio;
+
+    cout<<"Direccion: ";
+    cin>>direccion;
+
+    cout<<"Tipo (casa/apto): ";
+    cin>>tipo;
+
+    cout<<"Precio por noche: ";
+    cin>>precio;
 }
 
-void Alojamiento::agregarReservacion(Reservacion* r) {
+int Alojamiento::getCodigo(){
 
-    reservaciones[totalReservaciones] = r;
-    totalReservaciones++;
-
-}
-
-void Alojamiento::mostrarInfo() {
-
-    cout << "Nombre: " << nombre << endl;
-    cout << "Codigo: " << codigo << endl;
-    cout << "Ubicacion: " << municipio << ", " << departamento << endl;
-    cout << "Tipo: " << tipo << endl;
-    cout << "Direccion: " << direccion << endl;
-    cout << "Precio por noche: " << precioNoche << endl;
-
+    return codigo;
 }

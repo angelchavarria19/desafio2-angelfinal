@@ -1,19 +1,47 @@
 #include <iostream>
-#include "Fecha.h"
-#include "Reservacion.h"
+#include "Sistema.h"
 
 using namespace std;
 
-int main() {
+int main(){
 
-    Fecha f1(10,5,2025);
+    Sistema sistema;
 
-    Reservacion r1("R001","A101","12345",f1,3,"Tarjeta",300000);
+    int opcion;
 
-    r1.mostrarReservacion();
+    do{
 
-    cout << "Fecha salida: ";
-    r1.calcularFechaSalida().mostrarFecha();
+        cout<<"\n===== MENU =====\n";
+        cout<<"1. Registrar huesped\n";
+        cout<<"2. Registrar alojamiento\n";
+        cout<<"3. Crear reserva\n";
+        cout<<"4. Cancelar reserva\n";
+        cout<<"0. Salir\n";
+
+        cout<<"Opcion: ";
+        cin>>opcion;
+
+        switch(opcion){
+
+        case 1:
+            sistema.registrarHuesped();
+            break;
+
+        case 2:
+            sistema.registrarAlojamiento();
+            break;
+
+        case 3:
+            sistema.crearReserva();
+            break;
+
+        case 4:
+            sistema.cancelarReserva();
+            break;
+
+        }
+
+    }while(opcion!=0);
 
     return 0;
 }
